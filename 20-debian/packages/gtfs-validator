@@ -1,0 +1,29 @@
+DEFVER=1
+ARCHS_SUPPORTED="amd64"
+MINIMUM_DEB_GET_VERSION="0.4.7"
+# required for post_download
+if ! dpkg --compare-versions "${VERSION}" ge "${MINIMUM_DEB_GET_VERSION}"; then
+    if [ "${ACTION}" == "install" ]; then
+        fancy_message warn "deb-get Version ${VERSION} does not support ${APP}. Please use version ${MINIMUM_DEB_GET_VERSION} or later."
+    fi
+    ARCHS_SUPPORTED=""
+fi
+get_github_releases "MobilityData/gtfs-validator" "latest"
+if [ "${ACTION}" != prettylist ]; then
+    URL=$(grep -E -m 1 "browser_download_url.*Installer\.ubuntu\.deb\"" "${CACHE_FILE}" | cut -d '"' -f 4)
+    VERSION_PUBLISHED=$(echo "${URL}" | grep -oP '\d+\.\d+\.\d+' | head -n 1)
+fi
+# The upstream deb is an install4j bundle whose internal package name is not
+# guaranteed to match this slug. Repackaging it as "gtfs-validator" keeps the
+# deb-get remove/upgrade workflow working, since deb-get runs "apt-get remove
+# ${APP}" and "dpkg-query -W ${APP}" with APP set to this slug.
+post_download() {
+    local tmp=$(mktemp -d) || return 1
+    dpkg-deb --raw-extract "${CACHE_DIR}/${FILE}" "${tmp}" || return 1
+    sed -i "s/^Package: .*/Package: gtfs-validator/" "${tmp}/DEBIAN/control" || return 1
+    ${ELEVATE} dpkg-deb --build --nocheck "${tmp}" "${CACHE_DIR}/${FILE}" || return 1
+    rm -rf "${tmp}"
+}
+PRETTY_NAME="GTFS Validator"
+WEBSITE="https://github.com/MobilityData/gtfs-validator"
+SUMMARY="Official GTFS feed validator from MobilityData (CLI and desktop app)"

@@ -1,0 +1,11 @@
+DEFVER=1
+ARCHS_SUPPORTED="amd64"
+get_github_releases "c9dev/penguin-mail" "latest"
+if [ "${ACTION}" != prettylist ]; then
+    URL=$(grep -m 1 "browser_download_url.*amd64\.deb\"" "${CACHE_FILE}" | cut -d '"' -f 4)
+    VERSION_PUBLISHED=$(echo "${URL}" | grep -oP '\d+\.\d+\.\d+' | head -n 1)
+fi
+PRETTY_NAME="Penguin Mail"
+WEBSITE="https://github.com"
+SUMMARY="Mail and calendar client for Linux"
+

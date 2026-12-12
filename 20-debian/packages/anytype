@@ -1,0 +1,13 @@
+DEFVER=1
+ARCHS_SUPPORTED="amd64 arm64"
+get_github_releases "anyproto/anytype-ts" "30"
+if [ "${ACTION}" != prettylist ]; then
+    VERSION_PUBLISHED=$(grep -oP '"tag_name":\s*"v\K\d+\.\d+\.\d+(?=")' "${CACHE_FILE}" | head -n 1)
+    SUB="anytype-release.fra1.cdn"
+    DOM="digitaloceanspaces.com"
+    URL="https://${SUB}.${DOM}/anytype_${VERSION_PUBLISHED}_${HOST_ARCH}.deb"
+fi
+PRETTY_NAME="Anytype"
+WEBSITE="https://anytype.io"
+SUMMARY="Local-first, peer-to-peer and end-to-end-encrypted knowledge OS"
+

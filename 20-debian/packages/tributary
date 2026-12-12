@@ -1,0 +1,18 @@
+DEFVER=1
+ARCHS_SUPPORTED="amd64 arm64"
+# The upstream deb is built on Debian unstable and needs glibc >= 2.39 plus
+# GTK 4.16 / libadwaita 1.6, so it is restricted to recent distributions
+# (Debian 12 and Ubuntu 24.04 are explicitly too old per upstream docs).
+CODENAMES_SUPPORTED="plucky questing resolute trixie forky sid"
+get_github_releases "jm2/tributary" "latest"
+if [ "${ACTION}" != prettylist ]; then
+    case "${HOST_ARCH}" in
+        amd64) ARCH_REGEX="amd64\.deb" ;;
+        arm64) ARCH_REGEX="arm64\.deb" ;;
+    esac
+    URL=$(grep -E -m 1 "browser_download_url.*tributary-${ARCH_REGEX}\"" "${CACHE_FILE}" | cut -d '"' -f 4)
+    VERSION_PUBLISHED=$(echo "${URL}" | grep -oP '\d+\.\d+\.\d+' | head -n 1)
+fi
+PRETTY_NAME="Tributary"
+WEBSITE="https://github.com/jm2/tributary"
+SUMMARY="High-performance Rhythmbox-style media manager written in Rust with GTK4 and libadwaita"

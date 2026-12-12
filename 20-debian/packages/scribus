@@ -1,0 +1,7 @@
+DEFVER=1
+ARCHS_SUPPORTED="amd64"
+PPA="ppa:scribus/ppa"
+PRETTY_NAME="Scribus"
+WEBSITE="https://www.scribus.net"
+SUMMARY="Free and open-source desktop publishing application"
+

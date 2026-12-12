@@ -1,0 +1,22 @@
+DEFVER=1
+ARCHS_SUPPORTED="amd64"
+CODENAMES_SUPPORTED="jammy noble bookworm trixie"
+# GPXSee publishes Linux packages only on the openSUSE Build Service (its
+# GitHub releases carry no Linux binaries), so we pick the deb straight from
+# the OBS repository listing for the running distribution.
+case "${UPSTREAM_ID}" in
+    ubuntu) OBS_DISTRO="xUbuntu_${UPSTREAM_VERSION_ID}" ;;
+    debian) OBS_DISTRO="Debian_${UPSTREAM_VERSION_ID}" ;;
+esac
+get_website "https://download.opensuse.org/repositories/home:/tumic:/GPXSee/${OBS_DISTRO}/amd64/"
+if [ "${ACTION}" != prettylist ]; then
+    DEB_NAME=$(grep -oE 'gpxsee_[0-9][^"<]*_amd64\.deb' "${CACHE_FILE}" | sort -V | tail -n 1)
+    if [ -z "${DEB_NAME}" ]; then
+        fancy_message fatal "Could not find a GPXSee deb in the OBS repository for ${OBS_DISTRO}. Please report."
+    fi
+    URL="https://download.opensuse.org/repositories/home:/tumic:/GPXSee/${OBS_DISTRO}/amd64/${DEB_NAME}"
+    VERSION_PUBLISHED=$(echo "${DEB_NAME}" | grep -oP '\d+\.\d+' | head -n 1)
+fi
+PRETTY_NAME="GPXSee"
+WEBSITE="https://www.gpxsee.org"
+SUMMARY="GPS log file viewer and analyzer (GPX, TCX, KML, FIT, IGC, NMEA, SLF, SML, LOC and more)"

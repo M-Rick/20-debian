@@ -1,0 +1,10 @@
+DEFVER=1
+ARCHS_SUPPORTED="amd64 arm64"
+get_github_releases "hyprlab/hylki" "latest"
+if [ "${ACTION}" != prettylist ]; then
+    URL=$(grep -E -m 1 "browser_download_url.*_${HOST_ARCH}\.deb\"" "${CACHE_FILE}" | cut -d '"' -f 4)
+    VERSION_PUBLISHED=$(echo "${URL}" | grep -oP '\d+\.\d+\.\d+' | head -n 1)
+fi
+PRETTY_NAME="Hylki"
+WEBSITE="https://hylki.app"
+SUMMARY="Modern, GNOME-native email client built with Rust and libadwaita"

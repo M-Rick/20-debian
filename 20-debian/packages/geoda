@@ -1,0 +1,18 @@
+DEFVER=1
+ARCHS_SUPPORTED="amd64"
+CODENAMES_SUPPORTED="jammy noble"
+get_github_releases "GeoDaCenter/geoda" "latest"
+if [ "${ACTION}" != prettylist ]; then
+    # Upstream publishes one deb per Ubuntu codename.
+    case "${UPSTREAM_CODENAME}" in
+        jammy) URL=$(grep -E -m 1 "browser_download_url.*geoda_[0-9.]+-1jammy1_amd64\.deb\"" "${CACHE_FILE}" | cut -d '"' -f 4) ;;
+        noble) URL=$(grep -E -m 1 "browser_download_url.*geoda_[0-9.]+-1noble1_amd64\.deb\"" "${CACHE_FILE}" | cut -d '"' -f 4) ;;
+    esac
+    if [ -z "${URL}" ]; then
+        fancy_message fatal "Could not find a GeoDa deb for ${UPSTREAM_CODENAME}. Please report."
+    fi
+    VERSION_PUBLISHED=$(echo "${URL}" | grep -oP '\d+\.\d+\.\d+' | head -n 1)
+fi
+PRETTY_NAME="GeoDa"
+WEBSITE="https://geodacenter.github.io"
+SUMMARY="Exploratory spatial data analysis (ESDA) software by the GeoDa Center"

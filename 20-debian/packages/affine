@@ -1,0 +1,15 @@
+DEFVER=1
+ARCHS_SUPPORTED="amd64 arm64"
+get_github_releases "toeverything/AFFiNE" "latest"
+if [ "${ACTION}" != prettylist ]; then
+    case "${HOST_ARCH}" in
+        amd64) ARCH_REGEX="(amd64|x64|x86_64)" ;;
+        arm64) ARCH_REGEX="(arm64|aarch64)" ;;
+    esac
+    URL=$(grep -E -m 1 "browser_download_url.*linux-${ARCH_REGEX}\.deb\"" "${CACHE_FILE}" | cut -d '"' -f 4)
+    VERSION_PUBLISHED=$(echo "${URL}" | grep -oP '\d+\.\d+\.\d+' | head -n 1)
+fi
+PRETTY_NAME="AFFiNE"
+WEBSITE="https://affine.pro"
+SUMMARY="Open-source workspace combining docs, whiteboards and databases"
+

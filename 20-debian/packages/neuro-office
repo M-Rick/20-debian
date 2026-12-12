@@ -1,0 +1,37 @@
+DEFVER=1
+ARCHS_SUPPORTED="amd64 arm64"
+MINIMUM_DEB_GET_VERSION="0.4.7"
+# required for post_download
+if ! dpkg --compare-versions "${VERSION}" ge "${MINIMUM_DEB_GET_VERSION}"; then
+    if [ "${ACTION}" == "install" ]; then
+        fancy_message warn "deb-get Version ${VERSION} does not support ${APP}. Please use version ${MINIMUM_DEB_GET_VERSION} or later."
+    fi
+    ARCHS_SUPPORTED=""
+fi
+get_github_releases "nextcloud-releases/Office-DesktopEditors" "latest"
+if [ "${ACTION}" != prettylist ]; then
+    case "${HOST_ARCH}" in
+        amd64) ARCH_REGEX="(amd64|x86_64)\.deb" ;;
+        arm64) ARCH_REGEX="(arm64|aarch64)\.deb" ;;
+    esac
+    URL=$(grep -E -m 1 "browser_download_url.*_${ARCH_REGEX}\"" "${CACHE_FILE}" | cut -d '"' -f 4)
+    VERSION_PUBLISHED=$(echo "${URL}" | grep -oP '\d+\.\d+\.\d+' | head -n 1)
+fi
+# The upstream deb package name is "nextcloud-office-nextcloudoffice".
+# Repackaging it as "neuro-office" (an easter egg for the ghost "n" that kept
+# creeping into "euro-office" in earlier terminal displays) keeps the deb-get
+# remove/upgrade workflow working, since deb-get runs "apt-get remove ${APP}"
+# and "dpkg-query -W ${APP}" with APP set to this slug.
+post_download() {
+    local tmp=$(mktemp -d) || return 1
+    dpkg-deb --raw-extract "${CACHE_DIR}/${FILE}" "${tmp}" || return 1
+    # Nextcloud Office is the same code base as Euro-Office and ONLYOFFICE
+    # Desktop Editors and installs the same files. Declare the replacement so
+    # dpkg removes the conflicting suite instead of failing.
+    sed -i -e "s/^Package: .*/Package: neuro-office/" -e "/^Package: neuro-office/a Conflicts: onlyoffice-desktopeditors, euro-office\nReplaces: onlyoffice-desktopeditors, euro-office\nProvides: onlyoffice-desktopeditors" "${tmp}/DEBIAN/control" || return 1
+    ${ELEVATE} dpkg-deb --build --nocheck "${tmp}" "${CACHE_DIR}/${FILE}" || return 1
+    rm -rf "${tmp}"
+}
+PRETTY_NAME="Nextcloud Office"
+WEBSITE="https://github.com/nextcloud-releases/Office-DesktopEditors"
+SUMMARY="Signed Nextcloud build of the Euro-Office Desktop Editors (fork of ONLYOFFICE)"

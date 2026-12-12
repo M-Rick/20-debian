@@ -1,0 +1,15 @@
+DEFVER=1
+ARCHS_SUPPORTED="amd64 arm64"
+get_github_releases "tangency-labs/solidcraft" "latest"
+if [ "${ACTION}" != prettylist ]; then
+    case "${HOST_ARCH}" in
+        amd64) ARCH_REGEX="(amd64|x86_64)\.deb" ;;
+        arm64) ARCH_REGEX="(arm64|aarch64)\.deb" ;;
+    esac
+    URL=$(grep -E -m 1 "browser_download_url.*${ARCH_REGEX}\"" "${CACHE_FILE}" | cut -d '"' -f 4)
+    VERSION_PUBLISHED=$(echo "${URL}" | grep -oP '\d+\.\d+\.\d+' | head -n 1)
+fi
+PRETTY_NAME="SolidCraft"
+WEBSITE="https://solidcraft.io"
+SUMMARY="Open-source parametric 3D CAD application"
+

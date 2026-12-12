@@ -1,0 +1,7 @@
+DEFVER=1
+ARCHS_SUPPORTED="amd64 arm64"
+PPA="ppa:openshot.developers/ppa"
+PRETTY_NAME="OpenShot"
+WEBSITE="https://www.openshot.org"
+SUMMARY="A free, open-source video editor that’s easy to use, quick to learn, and surprisingly powerful"
+

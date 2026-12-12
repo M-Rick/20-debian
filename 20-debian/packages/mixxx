@@ -1,0 +1,6 @@
+DEFVER=1
+ARCHS_SUPPORTED="amd64"
+PPA="ppa:mixxx/mixxx"
+PRETTY_NAME="Mixxx"
+WEBSITE="https://www.mixxx.org"
+SUMMARY="Free and open-source DJ software for performing live mixes"

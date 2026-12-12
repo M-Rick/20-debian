@@ -1,0 +1,10 @@
+DEFVER=1
+ARCHS_SUPPORTED="amd64 arm64"
+get_website "https://encrust.app/download/"
+if [ "${ACTION}" != prettylist ]; then
+    URL=$(grep -oP "https://[^\"]*encrust[^\"]*${HOST_ARCH}\.deb" "${CACHE_FILE}" | head -n 1)
+    VERSION_PUBLISHED=$(echo "${URL}" | grep -oP '\d+\.\d+\.\d+' | head -n 1)
+fi
+PRETTY_NAME="Encrust"
+WEBSITE="https://encrust.app"
+SUMMARY="3D printing slicer built in Rust"

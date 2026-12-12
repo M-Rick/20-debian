@@ -1,0 +1,8 @@
+DEFVER=1
+ARCHS_SUPPORTED="amd64 arm64"
+ASC_KEY_URL="https://downloads.claude.ai/claude-desktop/key.asc"
+APT_REPO_URL="https://downloads.claude.ai/claude-desktop/apt/stable stable main"
+PRETTY_NAME="Claude Desktop"
+WEBSITE="https://claude.ai"
+SUMMARY="Claude desktop application with Chat, Cowork, and Claude Code"
+

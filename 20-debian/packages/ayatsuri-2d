@@ -1,0 +1,11 @@
+DEFVER=1
+ARCHS_SUPPORTED="amd64"
+get_github_releases "Ayatsuri2D/ayatsuri_2d" "latest"
+if [ "${ACTION}" != prettylist ]; then
+    URL=$(grep -E -m 1 "browser_download_url.*(amd64|x86_64)\.deb\"" "${CACHE_FILE}" | cut -d '"' -f 4)
+    VERSION_PUBLISHED=$(echo "${URL}" | grep -oP '\d+\.\d+\.\d+' | head -n 1)
+fi
+PRETTY_NAME="Ayatsuri 2D"
+WEBSITE="https://github.com"
+SUMMARY="2D animation and rigging tool"
+

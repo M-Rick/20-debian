@@ -1,0 +1,7 @@
+DEFVER=1
+ARCHS_SUPPORTED="amd64 arm64"
+PPA="ppa:kritalime/ppa"
+PRETTY_NAME="Krita"
+WEBSITE="https://krita.org/fr/"
+SUMMARY="Krita is a professional FREE and open source painting program"
+

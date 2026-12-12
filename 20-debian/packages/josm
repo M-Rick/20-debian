@@ -1,0 +1,8 @@
+DEFVER=1
+ARCHS_SUPPORTED="amd64 arm64"
+ASC_KEY_URL="https://josm.openstreetmap.de/josm-apt.key"
+APT_REPO_URL="https://josm.openstreetmap.de/apt $(lsb_release -c -s) universe"
+PRETTY_NAME="JOSM"
+WEBSITE="https://josm.openstreetmap.de"
+SUMMARY="Extensible editor for OpenStreetMap"
+

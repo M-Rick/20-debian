@@ -1,0 +1,11 @@
+DEFVER=1
+ARCHS_SUPPORTED="amd64 arm64"
+get_github_releases "mountain-loop/yaak" "latest"
+if [ "${ACTION}" != prettylist ]; then
+    URL=$(grep -E -m 1 "browser_download_url.*_${HOST_ARCH}\.deb\"" "${CACHE_FILE}" | cut -d '"' -f 4)
+    VERSION_PUBLISHED=$(echo "${URL}" | grep -oP '\d+\.\d+\.\d+' | head -n 1)
+fi
+PRETTY_NAME="Yaak"
+WEBSITE="https://yaak.app"
+SUMMARY="Fast, offline-first desktop API client for REST, GraphQL and gRPC"
+

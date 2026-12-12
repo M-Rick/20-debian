@@ -1,0 +1,42 @@
+DEFVER=1
+ARCHS_SUPPORTED="amd64 arm64"
+CODENAMES_SUPPORTED="jammy noble resolute trixie forky"
+
+if [ "${UPSTREAM_ID}" = "debian" ]; then
+    PKG_SUFFIX="${UPSTREAM_CODENAME}"
+else
+    PKG_SUFFIX="${UPSTREAM_RELEASE}"
+fi
+
+# Sélection du tag en fonction de la version du système
+case "${UPSTREAM_CODENAME}" in
+    jammy)
+        # Dernière version compatible Ubuntu / Pop!_OS 22.04
+        RELEASE_TARGET="tags/1.1.3-0-ppa2"
+        ;;
+    noble)
+        # Dernière version compatible Ubuntu / Pop!_OS 24.04
+        RELEASE_TARGET="tags/1.3.1-0-ppa2"
+        ;;
+    *)
+        # Dernière version disponible pour Ubuntu 26.04+ et Debian Trixie/Forky
+        RELEASE_TARGET="latest"
+        ;;
+esac
+
+get_github_releases "mkasberg/ghostty-ubuntu" "${RELEASE_TARGET}"
+
+if [ "${ACTION}" != prettylist ]; then
+    URL=$(grep -oP "https://github\.com/mkasberg/ghostty-ubuntu/releases/download/[^\"]+/ghostty_[^\"]+_${HOST_ARCH}_${PKG_SUFFIX}\.deb" "${CACHE_FILE}" | head -n 1)
+    VERSION_PUBLISHED=$(echo "${URL}" | grep -oP '\d+\.\d+\.\d+' | head -n 1)
+
+    # Contrôle de sécurité : vérifie qu'une version valide a bien été trouvée
+    if [ -z "${URL}" ] || [ -z "${VERSION_PUBLISHED}" ]; then
+        fancy_message fatal "Aucune version de Ghostty trouvée pour ${UPSTREAM_ID} ${UPSTREAM_CODENAME} (${HOST_ARCH})."
+    fi
+fi
+
+PRETTY_NAME="Ghostty"
+WEBSITE="https://ghostty.org"
+SUMMARY="Fast, feature-rich, and cross-platform terminal emulator"
+

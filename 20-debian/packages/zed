@@ -1,0 +1,9 @@
+DEFVER=1
+ARCHS_SUPPORTED="amd64 arm64"
+ZED_HOST="pkg.mwt.me"
+ASC_KEY_URL="https://${ZED_HOST}/zed/pubkey.gpg"
+APT_REPO_URL="https://${ZED_HOST}/zed/deb any main"
+PRETTY_NAME="Zed"
+WEBSITE="https://zed.dev"
+SUMMARY="High-performance, multiplayer code editor from the creators of Atom and Tree-sitter"
+

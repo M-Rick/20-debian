@@ -1,0 +1,28 @@
+DEFVER=1
+ARCHS_SUPPORTED="amd64 arm64"
+get_github_releases "CyberTimon/RapidRAW" "latest"
+if [ "${ACTION}" != prettylist ]; then
+    case "${HOST_ARCH}" in
+        amd64) ARCH_REGEX="(amd64|x86_64)" ;;
+        arm64) ARCH_REGEX="(arm64|aarch64)" ;;
+    esac
+
+    # Détecte si le système est basé sur Ubuntu 22.04 (jammy) ou 24.04+ (noble, etc.)
+    if [ "${UPSTREAM_CODENAME}" = "jammy" ]; then
+        UBUNTU_VER="22\.04"
+    else
+        UBUNTU_VER="24\.04"
+    fi
+
+    # Cherche d'abord la version spécifique à Ubuntu, sinon se rabat sur un .deb générique
+    URL=$(grep -E -m 1 "browser_download_url.*${UBUNTU_VER}.*${ARCH_REGEX}\.deb\"" "${CACHE_FILE}" | cut -d '"' -f 4)
+    if [ -z "${URL}" ]; then
+        URL=$(grep -E -m 1 "browser_download_url.*${ARCH_REGEX}\.deb\"" "${CACHE_FILE}" | cut -d '"' -f 4)
+    fi
+
+    VERSION_PUBLISHED=$(echo "${URL}" | grep -oP '\d+\.\d+\.\d+' | head -n 1)
+fi
+PRETTY_NAME="RapidRAW"
+WEBSITE="https://github.com"
+SUMMARY="A beautiful, non-destructive, and GPU-accelerated RAW image editor built with performance in mind"
+

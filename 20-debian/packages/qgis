@@ -1,0 +1,18 @@
+DEFVER=1
+ARCHS_SUPPORTED="amd64 arm64"
+CODENAMES_SUPPORTED="jammy noble plucky questing resolute bookworm trixie sid"
+GPG_KEY_URL="https://download.qgis.org/downloads/qgis-archive-keyring.gpg"
+
+case "${UPSTREAM_CODENAME}" in
+    jammy|noble|bookworm)
+        APT_REPO_URL="https://qgis.org/${UPSTREAM_ID}-ltr ${UPSTREAM_CODENAME} main"
+        ;;
+    *)
+        APT_REPO_URL="https://qgis.org/${UPSTREAM_ID} ${UPSTREAM_CODENAME} main"
+        ;;
+esac
+
+PRETTY_NAME="QGIS"
+WEBSITE="https://qgis.org"
+SUMMARY="Free and Open Source Geographic Information System"
+
