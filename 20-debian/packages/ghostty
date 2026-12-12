@@ -30,9 +30,13 @@ if [ "${ACTION}" != prettylist ]; then
     URL=$(grep -oP "https://github\.com/mkasberg/ghostty-ubuntu/releases/download/[^\"]+/ghostty_[^\"]+_${HOST_ARCH}_${PKG_SUFFIX}\.deb" "${CACHE_FILE}" | head -n 1)
     VERSION_PUBLISHED=$(echo "${URL}" | grep -oP '\d+\.\d+\.\d+' | head -n 1)
 
-    # Contrôle de sécurité : vérifie qu'une version valide a bien été trouvée
-    if [ -z "${URL}" ] || [ -z "${VERSION_PUBLISHED}" ]; then
-        fancy_message fatal "Aucune version de Ghostty trouvée pour ${UPSTREAM_ID} ${UPSTREAM_CODENAME} (${HOST_ARCH})."
+    # Contrôle de sécurité : vérifie qu'une version valide a bien été trouvée.
+    # Uniquement quand le cache existe : en scan d'une app non installée le
+    # cache est absent, une URL vide est alors normale (jamais de fatal ici :
+    # un fatal fait exit 1 et tue le scan de supported.list).
+    if [ -s "${CACHE_FILE}" ] && { [ -z "${URL}" ] || [ -z "${VERSION_PUBLISHED}" ]; }; then
+        fancy_message error "Aucune version de Ghostty trouvée pour ${UPSTREAM_ID} ${UPSTREAM_CODENAME} (${HOST_ARCH})."
+        return 1
     fi
 fi
 

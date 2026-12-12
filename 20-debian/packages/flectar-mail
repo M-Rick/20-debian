@@ -7,8 +7,9 @@ if [ "${ACTION}" != prettylist ]; then
         arm64) ARCH_REGEX="arm64\.deb" ;;
     esac
     URL=$(grep -E -m 1 "browser_download_url.*flectar-mail-.*-linux-${ARCH_REGEX}\"" "${CACHE_FILE}" | cut -d '"' -f 4)
-    if [ -z "${URL}" ]; then
-        fancy_message fatal "Could not find a Flectar Mail deb for ${HOST_ARCH}. Please report."
+    if [ -s "${CACHE_FILE}" ] && [ -z "${URL}" ]; then
+        fancy_message error "Could not find a Flectar Mail deb for ${HOST_ARCH}. Please report."
+        return 1
     fi
     VERSION_PUBLISHED=$(echo "${URL}" | sed -E 's|.*/flectar-mail-([^/]+)-linux-.*|\1|')
 fi

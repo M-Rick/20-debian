@@ -8,8 +8,9 @@ if [ "${ACTION}" != prettylist ]; then
         jammy) URL=$(grep -E -m 1 "browser_download_url.*geoda_[0-9.]+-1jammy1_amd64\.deb\"" "${CACHE_FILE}" | cut -d '"' -f 4) ;;
         noble) URL=$(grep -E -m 1 "browser_download_url.*geoda_[0-9.]+-1noble1_amd64\.deb\"" "${CACHE_FILE}" | cut -d '"' -f 4) ;;
     esac
-    if [ -z "${URL}" ]; then
-        fancy_message fatal "Could not find a GeoDa deb for ${UPSTREAM_CODENAME}. Please report."
+    if [ -s "${CACHE_FILE}" ] && [ -z "${URL}" ]; then
+        fancy_message error "Could not find a GeoDa deb for ${UPSTREAM_CODENAME}. Please report."
+        return 1
     fi
     VERSION_PUBLISHED=$(echo "${URL}" | grep -oP '\d+\.\d+\.\d+' | head -n 1)
 fi

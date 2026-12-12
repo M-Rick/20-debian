@@ -11,8 +11,9 @@ esac
 get_website "https://download.opensuse.org/repositories/home:/tumic:/GPXSee/${OBS_DISTRO}/amd64/"
 if [ "${ACTION}" != prettylist ]; then
     DEB_NAME=$(grep -oE 'gpxsee_[0-9][^"<]*_amd64\.deb' "${CACHE_FILE}" | sort -V | tail -n 1)
-    if [ -z "${DEB_NAME}" ]; then
-        fancy_message fatal "Could not find a GPXSee deb in the OBS repository for ${OBS_DISTRO}. Please report."
+    if [ -s "${CACHE_FILE}" ] && [ -z "${DEB_NAME}" ]; then
+        fancy_message error "Could not find a GPXSee deb in the OBS repository for ${OBS_DISTRO}. Please report."
+        return 1
     fi
     URL="https://download.opensuse.org/repositories/home:/tumic:/GPXSee/${OBS_DISTRO}/amd64/${DEB_NAME}"
     VERSION_PUBLISHED=$(echo "${DEB_NAME}" | grep -oP '\d+\.\d+' | head -n 1)
