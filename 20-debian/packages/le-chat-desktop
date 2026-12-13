@@ -1,0 +1,19 @@
+DEFVER=1
+ARCHS_SUPPORTED="amd64"
+# glibc >= 2.35 exigee par le client (jammy = 2.35, bookworm = 2.36) :
+# focal et plus vieux sont exclus.
+CODENAMES_SUPPORTED="jammy noble plucky questing resolute bookworm trixie forky sid"
+if [ "${ACTION}" != prettylist ]; then
+    # Pas de GitHub Releases ni de depot apt pour ce client : le seul canal
+    # officiel est le bucket GCS de l'editeur (flux electron-updater).
+    # La version est le champ "version" de latest-linux.yml et le nom du deb
+    # est stable : vibe-<version>-amd64-linux.deb. Attention : l'app possede
+    # son propre mecanisme de mise a jour ("Restart and install"), la version
+    # vue par dpkg peut donc rester en retard sur la version reellement
+    # installee par l'app elle-meme.
+    VERSION_PUBLISHED=$(curl -fsSL "https://storage.googleapis.com/mistralai-ci-desktop-app/latest-linux.yml" | grep -m 1 -oP '^version:\s*\K\S+')
+    URL="https://storage.googleapis.com/mistralai-ci-desktop-app/vibe-${VERSION_PUBLISHED}-amd64-linux.deb"
+fi
+PRETTY_NAME="Vibe Desktop"
+WEBSITE="https://chat.mistral.ai/download/vibe-desktop"
+SUMMARY="Mistral AI desktop app: Vibe Work and Vibe Code in one window"
